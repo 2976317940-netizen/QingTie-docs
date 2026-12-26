@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+
+# Local tools and test runs
+.tools/
+.testrun/
+.snapshot-build/
+.smoke/
+.android-tools/
+android/**/.gradle/
+android/**/build/
+android/**/local.properties
+*.log
+
+# Keep the distributable directory
+!dist/

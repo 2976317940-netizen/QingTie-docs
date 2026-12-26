@@ -1,0 +1,185 @@
+<Window x:Class="QingTie.Views.PhoneRelayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="轻贴 · 手机验证码"
+        Width="776" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Background="Transparent"
+        FontFamily="{StaticResource AppFont}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        Loaded="PhoneRelayWindow_Loaded" PreviewKeyDown="PhoneRelayWindow_PreviewKeyDown">
+    <Border Margin="18" CornerRadius="24" Background="{StaticResource CardBrush}"
+            Effect="{StaticResource PopupShadow}">
+        <Grid Margin="30,24,30,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="Transparent"
+                  MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <StackPanel>
+                    <TextBlock Text="手机验证码接力" FontSize="22" FontWeight="Bold"
+                               Foreground="{StaticResource InkBrush}" />
+                    <TextBlock Text="一次扫码，把手机收到的验证码送到电脑右下角。"
+                               FontSize="12.5" Foreground="{StaticResource MutedBrush}"
+                               Margin="0,3,0,0" />
+                </StackPanel>
+                <Button Style="{StaticResource GhostIconButton}" Content="&#xE8BB;"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-7,-4"
+                        Click="CloseButton_Click" ToolTip="关闭" />
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="250" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <Border x:Name="StatusPill" Background="{StaticResource AccentSoftBrush}"
+                            CornerRadius="12" Padding="10,5" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="7" Height="7"
+                                     Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                            <TextBlock x:Name="StatusText" Text="尚未开启" FontSize="11.5"
+                                       FontWeight="SemiBold" Foreground="{StaticResource InkSoftBrush}"
+                                       Margin="7,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="手机收到验证码，&#x0a;电脑右下角马上弹出。"
+                               FontSize="22" FontWeight="Bold" Foreground="{StaticResource InkBrush}"
+                               LineHeight="32" LineStackingStrategy="BlockLineHeight"
+                               Margin="0,12,0,0" />
+                    <TextBlock Text="手机和电脑连接同一个 Wi-Fi 后，轻贴验证码 App 收到短信会把验证码直接送到这里，不需要打开任何应用，也不经过云端。"
+                               FontSize="12" Foreground="{StaticResource MutedBrush}"
+                               TextWrapping="Wrap" LineHeight="20"
+                               LineStackingStrategy="BlockLineHeight" Margin="0,8,0,0" />
+
+                    <StackPanel Margin="0,14,0,0">
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="22" Height="22" CornerRadius="7" Background="#F3EEE5"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <TextBlock Text="1" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                           FontWeight="SemiBold" Foreground="{StaticResource InkSoftBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="在安卓手机上安装「轻贴验证码」" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource InkBrush}" />
+                                <TextBlock Text="安装包 QingTieOtp.apk 随发布包附带，打开后允许接收短信。"
+                                           FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="22" Height="22" CornerRadius="7" Background="#F3EEE5"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <TextBlock Text="2" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                           FontWeight="SemiBold" Foreground="{StaticResource InkSoftBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="用手机扫描右侧二维码，完成配对" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource InkBrush}" />
+                                <TextBlock Text="只需扫码一次；之后手机收到验证码就会自动发到电脑。"
+                                           FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="22" Height="22" CornerRadius="7" Background="#F3EEE5"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top">
+                                <TextBlock Text="3" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                           FontWeight="SemiBold" Foreground="{StaticResource InkSoftBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="验证码到达右下角后，一键复制或粘贴" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource InkBrush}" />
+                                <TextBlock Text="按短信里写的有效期倒计时（未注明时按 5 分钟）；复制或粘贴后自动收起，到期自动关闭。"
+                                           FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="#FFFFFF" CornerRadius="20"
+                        BorderBrush="#ECE3D7" BorderThickness="1" Padding="16,15,16,15"
+                        VerticalAlignment="Top" Margin="22,0,0,0">
+                    <StackPanel>
+                        <StackPanel x:Name="QrPanel">
+                            <Border Width="210" Height="210" CornerRadius="12" Background="#FFFFFF"
+                                    HorizontalAlignment="Center" ClipToBounds="True">
+                                <Image x:Name="QrImage" Width="204" Height="204"
+                                       Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                            </Border>
+                            <TextBlock x:Name="QrCaption" Text="手机扫码配对" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center"
+                                       Margin="0,10,0,0" />
+                            <TextBlock x:Name="AddressText" Text="" FontFamily="{StaticResource MonoFont}"
+                                       FontSize="10.5" Foreground="{StaticResource MutedBrush}"
+                                       HorizontalAlignment="Center" TextAlignment="Center"
+                                       TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <Button x:Name="RegenerateButton" Content="更换二维码" Style="{StaticResource SecondaryButton}"
+                                    HorizontalAlignment="Center" Padding="14,7" FontSize="11.5"
+                                    Margin="0,10,0,0" Click="RegenerateButton_Click"
+                                    ToolTip="生成新的配对二维码；已配对的手机需要重新扫码" />
+                        </StackPanel>
+                        <StackPanel x:Name="DisabledPanel" Visibility="Collapsed" Margin="0,20,0,24">
+                            <Border Width="62" Height="62" CornerRadius="19"
+                                    Background="{StaticResource AccentSoftBrush}" HorizontalAlignment="Center">
+                                <TextBlock Text="码" FontSize="25" FontWeight="Bold"
+                                           Foreground="{StaticResource AccentBrush}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="尚未开启" FontSize="15" FontWeight="Bold"
+                                       Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center"
+                                       Margin="0,12,0,0" />
+                            <TextBlock Text="开启后会在这里生成配对二维码。" FontSize="11.5"
+                                       Foreground="{StaticResource MutedBrush}" TextAlignment="Center"
+                                       TextWrapping="Wrap" Margin="0,5,0,0" />
+                            <Button x:Name="EnableButton" Content="开启手机验证码接力"
+                                    Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center"
+                                    Padding="16,9" Margin="0,14,0,0" Click="EnableButton_Click" />
+                        </StackPanel>
+                        <TextBlock x:Name="RelayErrorText" Visibility="Collapsed"
+                                   Foreground="{StaticResource ErrorBrush}" FontSize="11.5"
+                                   TextWrapping="Wrap" TextAlignment="Center" Margin="0,9,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="0,18,0,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="11"
+                               Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="同一 Wi-Fi · 不经过云端 · 只传输验证码" FontSize="11.5"
+                               Foreground="{StaticResource MutedBrush}" Margin="7,0,0,0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="DisableButton" Content="停用接收" Style="{StaticResource SecondaryButton}"
+                            Padding="15,8" FontSize="12" Margin="0,0,9,0" Click="DisableButton_Click" />
+                    <Button Content="完成" Style="{StaticResource PrimaryButton}" Padding="18,8" FontSize="12"
+                            Click="CloseButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

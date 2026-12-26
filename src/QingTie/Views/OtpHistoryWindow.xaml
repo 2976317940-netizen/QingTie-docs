@@ -1,0 +1,173 @@
+<Window x:Class="QingTie.Views.OtpHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="轻贴 · 验证码记录与日志"
+        Width="1000" Height="650"
+        WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Background="Transparent"
+        FontFamily="{StaticResource AppFont}"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        Loaded="OtpHistoryWindow_Loaded" Closed="OtpHistoryWindow_Closed"
+        PreviewKeyDown="OtpHistoryWindow_PreviewKeyDown">
+    <Border Margin="18" CornerRadius="24" Background="{StaticResource CardBrush}"
+            Effect="{StaticResource PopupShadow}">
+        <Grid Margin="28,22,28,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Background="Transparent"
+                  MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <StackPanel>
+                    <TextBlock Text="验证码记录与日志" FontSize="22" FontWeight="Bold"
+                               Foreground="{StaticResource InkBrush}" />
+                    <TextBlock x:Name="SubtitleText" Text="全部记录只保存在本机"
+                               FontSize="12" Foreground="{StaticResource MutedBrush}"
+                               Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Button Style="{StaticResource GhostIconButton}" Content="&#xE8BB;"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-7,-4"
+                        Click="CloseButton_Click" ToolTip="关闭" />
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="336" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="2,0,2,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="验证码记录" FontSize="14" FontWeight="Bold"
+                                       Foreground="{StaticResource InkBrush}" />
+                            <TextBlock x:Name="HistoryCountText" Text="共 0 条"
+                                       FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                       Margin="8,3,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Text="时间 · 来源软件 · 验证码 · 有效期" FontSize="10.5"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+
+                    <Border Grid.Row="1" Background="#FFFFFF" CornerRadius="18"
+                            BorderBrush="#ECE3D7" BorderThickness="1" Padding="5">
+                        <Grid>
+                            <ScrollViewer x:Name="HistoryScroll" VerticalScrollBarVisibility="Auto"
+                                          HorizontalScrollBarVisibility="Disabled" Padding="3,4,1,4">
+                                <ItemsControl x:Name="HistoryList">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Margin="4,4,4,4" Padding="11,9,11,10"
+                                                    CornerRadius="12" Background="#FFFDF9"
+                                                    BorderBrush="#F0E9DF" BorderThickness="1">
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Text="{Binding TimeText}"
+                                                               FontFamily="{StaticResource MonoFont}"
+                                                               FontSize="10.5" Foreground="{StaticResource MutedBrush}"
+                                                               VerticalAlignment="Center" />
+                                                    <Border Grid.Column="1" Background="#FBE8E1"
+                                                            CornerRadius="6" Padding="7,2,7,2" Margin="7,0,7,0"
+                                                            VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding ChannelLabel}" FontSize="10"
+                                                                   FontWeight="SemiBold"
+                                                                   Foreground="{StaticResource AccentBrush}" />
+                                                    </Border>
+                                                    <TextBlock Grid.Column="2" Text="{Binding SenderText}"
+                                                               FontSize="12.5" FontWeight="SemiBold"
+                                                               Foreground="{StaticResource InkBrush}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding ValidityText}"
+                                                               FontSize="10.5" Foreground="{StaticResource MutedBrush}"
+                                                               Margin="8,0,0,0" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4"
+                                                               Text="{Binding Code}"
+                                                               FontFamily="{StaticResource MonoFont}" FontSize="24"
+                                                               FontWeight="Bold" Foreground="{StaticResource InkBrush}"
+                                                               Margin="0,3,0,0" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                            <StackPanel x:Name="HistoryEmpty" VerticalAlignment="Center"
+                                        HorizontalAlignment="Center" Margin="30">
+                                <TextBlock Text="还没有验证码记录" FontSize="15" FontWeight="SemiBold"
+                                           Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center" />
+                                <TextBlock Text="手机短信或 QQ 邮箱收到验证码后，会在这里留下时间、来源软件、验证码和有效期。"
+                                           FontSize="11.5" Foreground="{StaticResource MutedBrush}"
+                                           TextWrapping="Wrap" TextAlignment="Center" Margin="0,7,0,0"
+                                           MaxWidth="310" LineHeight="19" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="2,0,2,8">
+                        <TextBlock Text="运行日志" FontSize="14" FontWeight="Bold"
+                                   Foreground="{StaticResource InkBrush}" />
+                        <TextBlock Text="连接 · 收发 · 错误" FontSize="10.5"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                    <Border Grid.Row="1" Background="#FBF8F2" CornerRadius="18"
+                            BorderBrush="#ECE3D7" BorderThickness="1" Padding="4">
+                        <TextBox x:Name="LogText" IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                                 Background="Transparent" BorderThickness="0"
+                                 FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                 Foreground="{StaticResource InkSoftBrush}"
+                                 TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"
+                                 HorizontalScrollBarVisibility="Disabled"
+                                 Padding="10,8" Text="暂无运行日志。" />
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="0,16,0,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="11"
+                               Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text="验证码记录和日志只保存在本机，不会上传" FontSize="11"
+                               Foreground="{StaticResource MutedBrush}" Margin="7,0,0,0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="打开数据文件夹" Style="{StaticResource SecondaryButton}"
+                            Padding="12,8" FontSize="11" Click="OpenFolderButton_Click" />
+                    <Button Content="清空记录与日志" Style="{StaticResource SecondaryButton}"
+                            Padding="12,8" FontSize="11" Margin="7,0,0,0" Click="ClearButton_Click" />
+                    <Button Content="刷新" Style="{StaticResource SecondaryButton}"
+                            Padding="12,8" FontSize="11" Margin="7,0,0,0" Click="RefreshButton_Click" />
+                    <Button Content="完成" Style="{StaticResource PrimaryButton}"
+                            Padding="17,8" FontSize="12" Margin="7,0,0,0" Click="CloseButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

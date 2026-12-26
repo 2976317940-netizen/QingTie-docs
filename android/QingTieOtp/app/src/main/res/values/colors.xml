@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#F7F2EA</color>
+    <color name="card">#FFFDF9</color>
+    <color name="ink">#1B273A</color>
+    <color name="muted">#6F7C8D</color>
+    <color name="faint">#9AA4B2</color>
+    <color name="coral">#F26A4B</color>
+    <color name="coral_dark">#D95439</color>
+    <color name="coral_soft">#FDECE4</color>
+    <color name="line">#E2D8C9</color>
+    <color name="track">#EFE7DB</color>
+</resources>
